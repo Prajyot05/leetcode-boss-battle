@@ -3,6 +3,26 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Professional Color System */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+  
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
+  
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  
+  --rose-500: #f43f5e;
+  --rose-600: #e11d48;
 }
 
 @theme inline {
@@ -23,4 +43,57 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Professional Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Smooth gradient backgrounds */
+.gradient-mesh {
+  background: 
+    radial-gradient(at 27% 37%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+    radial-gradient(at 97% 21%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+    radial-gradient(at 52% 99%, rgba(251, 146, 60, 0.08) 0px, transparent 50%),
+    radial-gradient(at 10% 29%, rgba(244, 63, 94, 0.08) 0px, transparent 50%),
+    radial-gradient(at 97% 96%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+    radial-gradient(at 33% 50%, rgba(34, 211, 238, 0.08) 0px, transparent 50%),
+    radial-gradient(at 79% 53%, rgba(251, 191, 36, 0.08) 0px, transparent 50%);
 }

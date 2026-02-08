@@ -1,65 +1,91 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Swords, Zap, Trophy, Target, Clock, Shield } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-slate-950">
+      <div className="gradient-mesh min-h-screen">
+        <main className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
+          <div className="max-w-6xl w-full space-y-16 text-center">
+            {/* Hero Section */}
+            <div className="space-y-6 animate-[slideDown_0.6s_ease-out]">
+              <h1 className="text-6xl md:text-7xl font-bold text-white tracking-tight">
+                Repovive Ascent
+              </h1>
+              <p className="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto font-light">
+                Gamified competitive programming ladder
+              </p>
+              <p className="text-slate-500 max-w-xl mx-auto">
+                Master algorithms through strategic boss battles and climb the ranks
+              </p>
+            </div>
+
+            {/* Main CTA */}
+            <div className="space-y-4 animate-[slideUp_0.6s_ease-out_0.2s_both]">
+              <Link
+                href="/ascent/boss"
+                className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl font-semibold text-lg bg-indigo-600 text-white hover:bg-indigo-500 transition-all duration-200 shadow-lg shadow-indigo-600/20 hover:shadow-xl hover:shadow-indigo-600/30 hover:-translate-y-0.5"
+              >
+                <Swords className="w-5 h-5" />
+                <span>Enter Boss Battle</span>
+                <Zap className="w-5 h-5" />
+              </Link>
+              <p className="text-sm text-slate-500">
+                Graph Theory Golem • 45 min • 3 problems
+              </p>
+            </div>
+
+            {/* Features Grid */}
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto animate-[fadeIn_0.8s_ease-out_0.4s_both]">
+              <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-slate-700 hover:bg-slate-900/70 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                  <Target className="w-6 h-6 text-indigo-400" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">Boss Battles</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Face algorithmic challenges in timed combat scenarios with progressive difficulty
+                </p>
+              </div>
+
+              <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-slate-700 hover:bg-slate-900/70 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                  <Trophy className="w-6 h-6 text-emerald-400" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">Earn Rewards</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Collect achievements and badges as you progress through the competitive ladder
+                </p>
+              </div>
+
+              <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-slate-700 hover:bg-slate-900/70 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+                  <Clock className="w-6 h-6 text-amber-400" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">Strategic Gameplay</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Manage time wisely and choose your approach to defeat challenging bosses
+                </p>
+              </div>
+            </div>
+
+            {/* Stats Bar */}
+            <div className="flex items-center justify-center gap-8 text-sm text-slate-500 animate-[fadeIn_1s_ease-out_0.6s_both]">
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4" />
+                <span>Next.js 14</span>
+              </div>
+              <div className="w-1 h-1 rounded-full bg-slate-700" />
+              <div className="flex items-center gap-2">
+                <span>Zustand State</span>
+              </div>
+              <div className="w-1 h-1 rounded-full bg-slate-700" />
+              <div className="flex items-center gap-2">
+                <span>Framer Motion</span>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }
